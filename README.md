@@ -1,3 +1,29 @@
+
+Modification for https://github.com/passiveEndeavour/it5570-fan/issues/1 
+
+As it is the first time that I am trying to code a driver, I only pick the code that I can understand. No AI was used so there should be a lot of things 
+to be improved. 
+
+SRAM part was removed as I am still investigating if they are usable, but other parts were pretty much the same
+
+Currently CoolerControl cannot recognise the fan, so you will need to write into hwmon files directly to change speed
+
+| **Filename**  | **Description**                                  |
+| :------------ | :----------------------------------------------- |
+| `fan1_input`  | Fan RPM                                          |
+| `pwm1`        | Fan control (0-255)                              |
+| `pwm1_enable` | (Currently unavailable) Power plan for auto mode |
+| `temp1_input` | Temperature                                      |
+
+While there are so many slots in the EC, some smartahh in Mechrevo decided that it is a good idea to write 0 in `0x33`, the one for 
+minimum fan duty also, to indicate auto mode. Now I have to try to use the _enable_ attribute for the built-in plans.
+
+
+
+(Below is the original description)
+
+---
+
 # it5570-fan
 
 Linux hwmon kernel module for the ITE IT5570 embedded controller, providing fan monitoring and control on mini PCs that lack native Linux fan support.
